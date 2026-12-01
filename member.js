@@ -279,9 +279,9 @@ document.querySelectorAll('.pmeta+.btn,.pmeta~.btn').forEach(function(b){ b.remo
 fixGrid(); if(typeof renderPackGrid==='function'){ var _rpg=renderPackGrid; renderPackGrid=function(){ _rpg(); fixGrid(); }; }
 document.querySelectorAll('.year-note').forEach(function(e){ if(/2,900/.test(e.textContent)) e.innerHTML='테마 동화팩은 <b>1화 무료 샘플</b>로 먼저 읽어보고, 전 편은 PLUS에서 볼 수 있어요.'; });
 }
-// PLUS 첫 달 2,900원 (이후 월 6,900원) 표시. 결제(나이스페이) 붙일 때 pay.js 금액도 같은 기준
+// PLUS 첫 달 4,900원 (이후 월 6,900원) 표시. 결제(나이스페이) 붙일 때 pay.js 금액도 같은 기준
 (function(){ var pp=document.getElementById('plusPrice'); if(!pp) return;
-var m=function(){ pp.innerHTML='<span style="display:block;font-size:13px;font-weight:700;color:var(--gold,#FFC862);letter-spacing:0">첫 달 특가</span>₩2,900<small> / 첫 달</small><span style="display:block;font-size:13px;font-weight:500;color:var(--ink-soft,#DAD3F2);margin-top:4px">둘째 달부터 월 ₩6,900 · 언제든 해지</span>'; };
+var m=function(){ pp.innerHTML='<span style="display:block;font-size:13px;font-weight:700;color:var(--gold,#FFC862);letter-spacing:0">첫 달 특가</span>₩4,900<small> / 첫 달</small><span style="display:block;font-size:13px;font-weight:500;color:var(--ink-soft,#DAD3F2);margin-top:4px">둘째 달부터 월 ₩6,900 · 언제든 해지</span>'; };
 m(); if(typeof setBill==='function'){ var _sb=setBill; setBill=function(x){ _sb(x); if(x!=='y') m(); }; } })();
 // 결제 전에 무료로 먼저 해보기: 첫 화면 바로 아래에 무료 샘플 모음 (이름 동화·샘플 동화 3편·동화팩 1화·자연 음성)
 (function(){ var how=document.getElementById('how'); if(!how||document.getElementById('samples')) return;
@@ -289,7 +289,7 @@ var lib=function(t){ if(typeof LIB==='undefined') return -1; for(var i=0;i<LIB.l
 window.smpFolk=function(t){ var i=lib(t); if(i>=0) openFolk(i); }; // 새 동화가 앞에 끼어들어도 제목으로 찾기
 var folk=['흥부와 놀부','토끼와 거북이','해님 달님'].map(function(t){ var i=lib(t); return i<0?'':'<button type="button" class="smp-chip" onclick="smpFolk(\''+t+'\')">'+LIB[i].e+' '+t+'</button>'; }).join('');
 var pk=['양치','이빨요정'].filter(function(k){ return typeof PACKS!=='undefined'&&PACKS[k]; }).map(function(k){ return '<button type="button" class="smp-chip" onclick="openPack(\''+k+'\');packEpisode(0)">'+PACKS[k].e+' '+PACKS[k].t+' 1화</button>'; }).join('');
-how.insertAdjacentHTML('beforebegin','<section class="sec" id="samples"><div class="wrap"><div class="sec-head"><h2>결제 전에, 무료로 먼저 해보세요</h2><p>가입·카드 없이 바로 써볼 수 있어요. 마음에 들면 PLUS <b>첫 달 2,900원</b>.</p></div><div class="smp-grid">'
+how.insertAdjacentHTML('beforebegin','<section class="sec" id="samples"><div class="wrap"><div class="sec-head"><h2>결제 전에, 무료로 먼저 해보세요</h2><p>가입·카드 없이 바로 써볼 수 있어요. 마음에 들면 PLUS <b>첫 달 4,900원</b>.</p></div><div class="smp-grid">'
 +'<div class="smp-card"><div class="smp-ic">✨</div><b>우리 아이 이름 동화 만들기</b><p>이름만 넣으면 아이가 주인공인 동화가 바로 나와요.</p><div class="smp-form"><input id="smpName" maxlength="8" placeholder="아이 이름 (예: 지우)" aria-label="아이 이름"><button type="button" class="btn btn-brand" onclick="smpMake()">만들기</button></div></div>'
 +'<div class="smp-card"><div class="smp-ic">📚</div><b>무료 샘플 동화 읽기</b><p>자연 음성으로 읽어주기까지 그대로 들어보세요.</p><div class="smp-chips">'+folk+'</div></div>'
 +'<div class="smp-card"><div class="smp-ic">🎁</div><b>테마 동화팩 1화 무료</b><p>양치·첫 이 빠진 날 같은 순간에 꼭 맞는 이야기예요.</p><div class="smp-chips">'+pk+'</div></div>'
@@ -331,3 +331,6 @@ if(typeof makeStory==='function'){ var _msg=makeStory; makeStory=function(){ _ms
 if(typeof renderMe==='function'){ var _rmg=renderMe; renderMe=function(){ _rmg.apply(this,arguments); gChips(); try{ makeStory(); }catch(e){} }; }
 gChips(); try{ gStory(); }catch(e){}
 (function(){ var st=document.createElement('style'); st.textContent='.glock{margin:16px 0 4px;padding:18px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(174,148,255,.18),rgba(255,214,120,.10));border:1px solid rgba(174,148,255,.35);text-align:center;word-break:keep-all;font-family:"Noto Sans KR",sans-serif}.glock-ic{font-size:26px}.glock b{display:block;font-size:17px;margin:4px 0 6px}.glock p{font-size:14px;line-height:1.6;opacity:.85;margin:0 0 12px}.glock .btn{max-width:100%;white-space:normal}.glk{font-size:.85em}'; document.head.appendChild(st); })();
+// GA4: PLUS·잠금 버튼 클릭 기록 (이벤트 plus_click, where=어디서 눌렀나)
+document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('button,a'); if(!b||typeof gtag!=='function') return;
+var w=b.closest('.glock')?'lock_story':b.closest('.pklock')?'lock_pack':b.closest('.pkbuy')?'pack_buy':b.closest('.tier.plus')?'price':/PLUS/.test(b.textContent)?'other':''; if(w) gtag('event','plus_click',{where:w,label:b.textContent.trim().slice(0,30),login:!!(typeof ME!=='undefined'&&ME&&ME.login)}); },true);

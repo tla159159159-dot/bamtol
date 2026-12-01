@@ -108,7 +108,7 @@ function storyPage(x, all) {
     '<nav class="bc"><a href="/">홈</a> › <a href="/' + cat + '/">' + cat + '</a> › ' + esc(x.t) + '</nav>' +
     '<h1>' + x.e + ' ' + esc(x.t) + '</h1><p class="one">' + esc(x.o) + '</p><div class="meta">' + cat + ' · ' + x.L + ' · 읽는 시간 약 ' + mins(x.b) + '분</div>' +
     '<button class="play" id="play">🔊 자연 음성으로 읽어주기</button><button class="fav" id="fav">♡ 찜하기</button><button class="fav" id="shr">🔗 공유하기</button>' +
-    '<article class="story">' + head + (rest ? '<div class="paid" id="paid"><br><br>' + rest + '</div><div class="glock" id="glock"><div style="font-size:26px">🔒</div><b>뒷이야기는 PLUS에서 이어져요</b><p>무료 동화 ' + FREE.length + '편은 끝까지 읽을 수 있어요.<br>지금은 카카오 로그인만 하면 PLUS를 무료로 체험할 수 있어요.</p><a class="go" id="glockGo" href="/api/me?login">카카오 로그인하고 끝까지 읽기</a></div>' : '') + '</article>' +
+    '<article class="story">' + head + (rest ? '<div class="paid" id="paid"><br><br>' + rest + '</div><div class="glock" id="glock"><div style="font-size:26px">🔒</div><b>뒷이야기는 PLUS에서 이어져요</b><p>무료 동화 ' + FREE.length + '편은 끝까지 읽을 수 있어요.<br>지금은 카카오 로그인만 하면 PLUS를 무료로 체험할 수 있어요.</p><a class="go" id="glockGo" href="/api/me?login" onclick="if(window.gtag)gtag(\'event\',\'plus_click\',{where:\'lock_page\',label:this.textContent})">카카오 로그인하고 끝까지 읽기</a></div>' : '') + '</article>' +
     (x.g ? '<section class="guide"><h2>이 동화의 교훈</h2><p>' + esc(x.g.l) + '</p><h2>읽고 나서 아이에게 물어봐요</h2><ol>' + x.g.q.map(q => '<li>' + esc(q) + '</li>').join('') + '</ol></section>' : '') + sp(x.c === '전래' ? 'talent' : 'eng', 'story_ad') +
     CTA('이 동화, 우리 아이 이름으로 들려줄까요?') + family(x) +
     '<h2>' + cat + ' 더 읽기</h2><ul class="list">' + rel.map(card).join('') + '</ul>' +
